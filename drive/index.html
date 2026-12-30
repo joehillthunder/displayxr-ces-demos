@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In-car display</title><link rel="stylesheet" href="../common.css"><style>
+@font-face{font-family:Barlow;src:url(../assets/fonts/barlow.woff2);font-weight:300 700}
+:root{--bg:#3d4247;--ink:#fff}
+body{font-family:Barlow,"Segoe UI",sans-serif;background:#74797f}
+#cover{background:#74797f}
+#copy{position:absolute;left:3vw;top:5vh;width:min(24vw,360px)}
+#copy h1{font-size:clamp(26px,2.7vw,46px);font-weight:500;line-height:1.08;margin:0 0 8px;text-wrap:balance}
+#copy p{margin:0;font-size:17px;line-height:1.4}
+#side{position:absolute;right:3vw;top:7vh;text-align:right}
+#big{font-size:clamp(64px,8vw,132px);font-weight:300;line-height:.9;font-variant-numeric:tabular-nums}
+#big small{font-size:20px;font-weight:500;margin-left:8px}#big:empty{display:none}
+#stats{margin:12px 0 0;display:grid;grid-template-columns:auto auto;gap:4px 18px;align-items:baseline;justify-content:end}
+#stats dt{font-size:16px}#stats dd{margin:0;font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;min-width:4.2em}
+#tools{position:absolute;left:3vw;right:3vw;bottom:calc(5vh + 58px);display:flex;gap:8px;justify-content:center;pointer-events:none}
+#tools button{pointer-events:auto}
+#bar{position:absolute;left:3vw;right:3vw;bottom:5vh;display:flex;flex-wrap:wrap;gap:8px}
+#bar .gap{flex:1}#steps{display:flex;gap:8px}
+button,#home{background:var(--bg);border:1px solid #c3c8cc;border-radius:0;font-size:17px}
+#home{padding:0 18px}
+button[aria-pressed=true]{background:#fff;color:#1c1f22;border-color:#fff}
+[data-view=ar] #side{background:var(--bg);padding:14px 18px;top:5vh}
+#credit{position:absolute;left:3vw;bottom:8px;margin:0}
+</style></head><body>
+<canvas id="stage" aria-label="In-car display. Drag to turn, scroll to zoom."></canvas>
+<div id="copy"><h1 id="name"></h1><p id="line"></p></div><div id="side"><div id="big"></div><dl id="stats"></dl></div>
+<div id="tools"></div><div id="bar"><span id="steps"></span><span class="gap"></span><button id="mode">Switch to 2D</button></div>
+<p id="credit" class="credit">Concept with example speeds, route and car status. Car: “Car Concept” © 2024 Darmstadt Graphics Group, CC BY 4.0, modified.</p>
+<div id="status" role="status"></div><div id="cover">Starting</div>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/jsm/","@displayxr/inline3d":"../sdk/inline3d.js","@displayxr/inline3d/three":"../sdk/inline3d-three.js","@displayxr/inline3d/viewer":"../sdk/inline3d-viewer.js"}}</script><script type="module" src="./app.js"></script></body></html>

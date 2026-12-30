@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two medicines, one protein</title><link rel="stylesheet" href="../common.css"><style>
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope.woff2);font-weight:300 700}
+:root{--bg:#2f6fae;--ink:#fff}
+body{font-family:Manrope,"Segoe UI",sans-serif}
+button[aria-pressed=true]{background:#fff;color:#12406f;border-color:#fff}
+#copy{position:absolute;left:3vw;top:6vh;width:min(27vw,400px);background:var(--bg);padding:20px 22px;margin:-20px 0 0 -22px}
+#copy h1{font-size:clamp(28px,2.8vw,48px);font-weight:300;letter-spacing:-.02em;line-height:1.12;margin:0 0 12px;text-wrap:balance}
+#copy p{margin:0 0 12px}
+#contacts{font-size:14px}
+.key{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0}.key i{width:14px;height:14px;border-radius:50%}
+#bar{position:absolute;left:3vw;right:3vw;bottom:4vh;display:flex;flex-wrap:wrap;gap:10px}
+#bar .gap{flex:1}#home{background:var(--bg);border:1px solid #fff;border-radius:999px;padding:0 18px}#bar button:not([aria-pressed=true]){background:var(--bg)}
+#status{background:var(--bg);padding:2px 8px}#status:empty{display:none}
+#credit{position:absolute;left:3vw;bottom:4px;margin:0;background:var(--bg);padding:0 6px 0 0}
+</style></head><body>
+<canvas id="stage" aria-label="3D protein structure. Drag to turn, scroll to zoom."></canvas>
+<div id="copy"><h1 id="name"></h1><p id="line"></p>
+<div class="key"><i style="background:#f5b221"></i>Nilotinib</div><div class="key"><i style="background:#e2461f"></i>Asciminib</div>
+<p id="contacts"></p></div>
+<div id="bar"><span id="steps" style="display:flex;gap:10px;flex-wrap:wrap"></span><span class="gap"></span>
+<button id="fill" aria-pressed="false">Show volume</button><button id="mode">Switch to 2D</button></div>
+<p id="credit" class="credit">Structure: PDB 5MO4, X-ray, 2.17 Å (Nature 543, 733, 2017). Movement sized from B-factors; docking path illustrative. Not medical information.</p>
+<div id="status" role="status"></div><div id="cover">Loading the structure</div>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/jsm/","@displayxr/inline3d":"../sdk/inline3d.js","@displayxr/inline3d/three":"../sdk/inline3d-three.js","@displayxr/inline3d/viewer":"../sdk/inline3d-viewer.js"}}</script><script type="module" src="./app.js"></script></body></html>

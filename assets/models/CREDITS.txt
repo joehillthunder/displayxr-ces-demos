@@ -1,0 +1,4 @@
+car-concept.glb: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+Changed here: number plate and wheel emblem removed, colors and glass changed.
+Other hd-* models: generated with Tripo.

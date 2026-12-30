@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seat display</title><link rel="stylesheet" href="../common.css"><style>
+@font-face{font-family:Jost;src:url(../assets/fonts/jost.woff2);font-weight:300 600}
+:root{--bg:#33475b;--ink:#f7efe0}
+body{font-family:Jost,"Segoe UI",sans-serif;background:#4a6076}
+#cover{background:#4a6076}
+#copy{position:absolute;left:3vw;top:5vh;width:min(24vw,360px)}
+#copy h1{font-size:clamp(28px,2.9vw,50px);font-weight:300;line-height:1.08;margin:0 0 8px;text-wrap:balance}
+#copy p{margin:0;font-size:17px;line-height:1.4}
+#stats{position:absolute;right:3vw;top:7vh;margin:0;display:grid;grid-template-columns:auto auto;gap:4px 18px;align-items:baseline}
+#stats dt{font-size:16px}#stats dd{margin:0;font-size:24px;text-align:right;font-variant-numeric:tabular-nums}
+#tools{position:absolute;left:3vw;right:3vw;bottom:calc(5vh + 58px);display:flex;gap:8px;justify-content:center}
+#bar{position:absolute;left:3vw;right:3vw;bottom:5vh;display:flex;flex-wrap:wrap;gap:8px}
+#bar .gap{flex:1}#steps{display:flex;gap:8px}
+button,#home{background:var(--bg);border:1px solid #d9b36a;border-radius:8px;font-size:17px}
+#home{padding:0 18px}
+button[aria-pressed=true]{background:#d9b36a;color:#22303e;border-color:#d9b36a}
+#credit{position:absolute;left:3vw;bottom:8px;margin:0}
+[data-view=suite] #tools{left:auto;bottom:auto;top:7vh;right:3vw}
+/* The film gets the whole screen; its words move to the edges. */
+[data-view=film] #copy{top:1.6vh;width:auto;display:flex;gap:18px;align-items:baseline}[data-view=film] #copy h1{font-size:24px;margin:0}
+[data-view=film] #stats{top:auto;bottom:calc(5vh + 64px)}[data-view=film] #stats dt{display:none}[data-view=film] #stats dd{font-size:18px}
+</style></head><body>
+<canvas id="stage" aria-label="Seat display. Drag to turn, scroll to zoom."></canvas>
+<div id="copy"><h1 id="name"></h1><p id="line"></p></div><dl id="stats"></dl>
+<div id="tools"></div><div id="bar"><span id="steps"></span><span class="gap"></span><button id="mode">Switch to 2D</button></div>
+<p id="credit" class="credit">Concept with an example flight and menu. Film: © 2008 Blender Foundation, bigbuckbunny.org, CC BY 3.0, excerpt. Earth: NASA. Suite and dish: AI-generated with Tripo.</p>
+<div id="status" role="status"></div><div id="cover">Welcome aboard</div>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/jsm/","@displayxr/inline3d":"../sdk/inline3d.js","@displayxr/inline3d/three":"../sdk/inline3d-three.js","@displayxr/inline3d/viewer":"../sdk/inline3d-viewer.js"}}</script><script type="module" src="./app.js"></script></body></html>

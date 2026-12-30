@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store window</title><link rel="stylesheet" href="../common.css"><style>
+@font-face{font-family:Garamond;src:url(../assets/fonts/garamond.woff2);font-weight:400 600}
+@font-face{font-family:Jost;src:url(../assets/fonts/jost.woff2);font-weight:300 600}
+:root{--ink:#fbeee2;--bg:#7a2a2e}
+body{font-family:Jost,"Segoe UI",sans-serif}
+#copy{position:absolute;left:4vw;top:7vh;width:min(25vw,380px)}
+#copy h1{font:400 clamp(30px,3.5vw,60px)/1.05 Garamond,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+#copy p{margin:0 0 18px;font-size:18px}
+button{border:0;border-bottom:1px solid transparent;border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:14px;padding:9px 2px;white-space:nowrap}
+button:hover:not(:disabled){border-color:var(--ink)}
+button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--ink)}
+#home{text-transform:uppercase;letter-spacing:.1em;font-size:14px;padding:0 2px}
+#finishes,#products{display:flex;flex-wrap:wrap;gap:6px 20px}
+#bar{position:absolute;left:4vw;right:4vw;bottom:4vh;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+#bar .gap{flex:1}
+body.attract #bar,body.attract #finishes{display:none}
+#credit{position:absolute;right:4vw;bottom:6px;margin:0;opacity:.8}
+#drop{position:absolute;inset:24px;border:2px dashed var(--ink);display:grid;place-items:center;font-size:28px;pointer-events:none}
+#drop[hidden]{display:none}
+</style></head><body>
+<canvas id="stage" aria-label="3D product. Drag to turn, scroll to zoom."></canvas>
+<div id="copy"><h1 id="name"></h1><p id="line"></p><div id="finishes" aria-label="Finish"></div></div>
+<div id="bar"><span id="products"></span><span class="gap"></span>
+<button id="size" aria-pressed="false">Actual size</button><button id="open">Open a 3D file</button><button id="mode">Switch to 2D</button></div>
+<input id="file" type="file" accept=".glb" hidden>
+<p id="credit" class="credit">Models: Khronos Group glTF samples, CC BY 4.0, watch dial modified. Handbag and fragrance: AI-generated with Tripo</p>
+<div id="drop" hidden>Drop a .glb file to place it in the window</div>
+<div id="status" role="status"></div><div id="cover">Loading the window</div>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/jsm/","@displayxr/inline3d":"../sdk/inline3d.js","@displayxr/inline3d/three":"../sdk/inline3d-three.js","@displayxr/inline3d/viewer":"../sdk/inline3d-viewer.js"}}</script><script type="module" src="./app.js"></script></body></html>

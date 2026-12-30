@@ -1,0 +1,18 @@
+[
+ {
+  "name": "Handbag",
+  "line": "Structured leather, stitched edge to edge.",
+  "url": "../assets/models/tripo-handbag.glb",
+  "yaw": -115,
+  "pitch": 12,
+  "unitM": 1
+ },
+ {
+  "name": "Fragrance",
+  "line": "Faceted glass and a brushed metal cap.",
+  "url": "../assets/models/tripo-perfume.glb",
+  "yaw": -115,
+  "pitch": 12,
+  "unitM": 1
+ }
+]
